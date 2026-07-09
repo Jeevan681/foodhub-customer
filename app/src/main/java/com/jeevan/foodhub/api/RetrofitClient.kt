@@ -10,10 +10,13 @@ class RetrofitClient(
 ) {
 
     companion object {
-        private const val BASE_URL = "http://10.0.2.2:8080/"
+        const val BASE_URL = "https://foodhub-backend-api.onrender.com/"
     }
 
     private val client = OkHttpClient.Builder()
+        .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+        .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
+        .writeTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
         .addInterceptor(AuthInterceptor(tokenManager))
         .build()
 
